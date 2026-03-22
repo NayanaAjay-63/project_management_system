@@ -1,36 +1,80 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# ⏳ Chronos - Real-time Collaborative Kanban App
 
-## Getting Started
+Chronos is a highly interactive, real-time Kanban application built with Next.js 15, Supabase, and Tailwind CSS. It features a bold Neo-Brutalist design, granular role-based access control, and seamless drag-and-drop functionality for managing projects and tasks efficiently.
 
-First, run the development server:
+## ✨ Features
+
+- **Real-time Synchronization:** Instant updates across all connected clients powered by Supabase Realtime.
+- **Drag-and-Drop Interface:** Smooth and performant task management using `@dnd-kit`.
+- **Role-Based Access Control (RBAC):** Granular permissions for defining exactly what team members can see and do (Admin, Editor, Viewer).
+- **Optimistic UI Updates:** Instant UI feedback while data syncs in the background using React Query.
+- **Neo-Brutalist Design Stack:** A bold, striking aesthetic implemented with Tailwind CSS and Framer Motion for fluid micro-animations.
+- **Secure Authentication:** Complete user auth flow backed by Supabase.
+- **Dark & Light Mode:** Seamless theme switching.
+
+## 🛠 Tech Stack
+
+- **Framework:** [Next.js 15 (App Router)](https://nextjs.org/) + [React 19](https://react.dev/)
+- **Styling:** [Tailwind CSS v4](https://tailwindcss.com/)
+- **Backend/Database:** [Supabase](https://supabase.com/) (PostgreSQL, Realtime, Auth)
+- **State Management:** [Zustand](https://github.com/pmndrs/zustand) & [TanStack Query](https://tanstack.com/query/v5)
+- **Drag & Drop:** [@dnd-kit](https://dndkit.com/)
+- **Animations:** [Framer Motion](https://motion.dev/)
+- **Icons:** [Lucide React](https://lucide.dev/)
+
+## 🚀 Getting Started
+
+### Prerequisites
+
+- Node.js (v18.17.0 or higher)
+- npm, yarn, pnpm or bun
+- A [Supabase](https://supabase.com) Project
+
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/your-username/chronos.git
+cd chronos
+```
+
+*(If you are deploying the `project_management_sys` folder directly, adjust the folder path accordingly).*
+
+### 2. Install dependencies
+
+```bash
+npm install
+```
+
+### 3. Environment Variables
+
+Create a `.env.local` file in the root directory and add your Supabase credentials:
+
+```env
+NEXT_PUBLIC_SUPABASE_URL=your_supabase_project_url
+NEXT_PUBLIC_SUPABASE_ANON_KEY=your_supabase_anon_key
+```
+
+### 4. Database Setup
+
+Ensure you've run the provided Supabase migrations located in `supabase/migrations/` to construct the necessary tables, policies (RLS), and triggers.
+
+```bash
+# Example if using Supabase CLI
+supabase db push
+```
+
+### 5. Run the Development Server
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
 Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+## 🤝 Contributing
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Contributions, issues, and feature requests are welcome! 
 
-## Learn More
+## 📄 License
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+This project is licensed under the MIT License.
